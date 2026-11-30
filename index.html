@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff6e8">
+  <title>笑顔の達人！</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <section id="home" class="screen">
+      <h1>笑顔の達人！</h1>
+
+      <svg class="smiley" viewBox="0 0 240 240" role="img"
+           aria-label="手描き風のにこにこマーク">
+        <path d="M121 24C61 19 24 59 23 119c-2 57 37 99 97 99
+                 58 0 100-43 99-101C218 61 177 22 121 24Z"
+              fill="#ffe383" stroke="#56375c" stroke-width="7"/>
+        <path d="M71 103q12-21 25 0m47-1q12-22 26 0M71 137q48 64 100-3"
+              fill="none" stroke="#56375c" stroke-width="8"
+              stroke-linecap="round"/>
+        <ellipse cx="57" cy="128" rx="13" ry="8" fill="#ff9ebc"/>
+        <ellipse cx="183" cy="128" rx="13" ry="8" fill="#ff9ebc"/>
+        <path d="M17 55l-9-9m205-8 13-13m-1 35 12-4"
+              stroke="#e96d9b" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+
+      <p>にっこり笑って、ピンクの輪を目指そう！</p>
+      <button id="start" type="button" disabled>読み込み中…</button>
+      <p id="error" class="error" role="alert"></p>
+
+      <noscript>
+        <p class="error">ゲームを遊ぶには、SafariでJavaScriptを有効にしてください。</p>
+      </noscript>
+    </section>
+
+    <section id="game" class="screen game" hidden
+             aria-label="笑顔チャレンジ">
+      <div class="stage">
+        <video id="video" autoplay muted playsinline aria-hidden="true"></video>
+        <div id="ring" class="ring" hidden></div>
+        <p id="intro" class="intro" role="status" hidden></p>
+        <div id="count" class="count" aria-hidden="true" hidden></div>
+        <div id="timer" class="timer" aria-label="残り時間" hidden>30秒</div>
+        <div id="feedback" class="feedback" hidden></div>
+        <button id="quit" class="quit" type="button">やめる</button>
+      </div>
+    </section>
+
+    <section id="result" class="screen result" hidden>
+      <h2 tabindex="-1" id="resultTitle">チャレンジ結果</h2>
+      <p class="result-label">30秒間の笑顔スコア</p>
+      <p id="score" class="score"></p>
+      <p id="coverage"></p>
+      <div class="chart-wrap">
+        <canvas id="chart" role="img"
+                aria-label="笑顔スコアの推移グラフ"></canvas>
+      </div>
+      <button id="retry" type="button">もう一度チャレンジ！</button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const start = document.getElementById("start");
+      const errorText = document.getElementById("error");
+
+      import("./app.js")
+        .then(function () {
+          start.textContent = "スタート";
+          start.disabled = false;
+        })
+        .catch(function (error) {
+          console.error("app.js の起動エラー:", error);
+          start.textContent = "起動できませんでした";
+          errorText.textContent =
+            "app.js を読み込めないか、実行できませんでした。詳細：" +
+            (error && error.message ? error.message : String(error));
+        });
+    })();
+  </script>
+</body>
+</html>
